@@ -10,6 +10,11 @@ A full-stack conversational chatbot application built with **FastAPI**, **SQLAlc
 - **SQL Security Firewall:** Parameterized SQLAlchemy bindings, DDL/comment/stacked-statement rejection (`DROP TABLE` blocked with HTTP 400), and mandatory confirmation flow for `UPDATE` and `DELETE`.
 - **Automated CI/CD & Cloud Blueprint:** GitHub Actions tests against both SQLite and live PostgreSQL 16 containers, validates the Docker image, and deploys automatically to **Render** via [`render.yaml`](render.yaml).
 
+## Live Cloud Deployment (Render + Managed PostgreSQL)
+- **Live Chatbot UI:** [https://nl2db-chatbot.onrender.com](https://nl2db-chatbot.onrender.com)
+- **Interactive Swagger API:** [https://nl2db-chatbot.onrender.com/docs](https://nl2db-chatbot.onrender.com/docs)
+- **Health Check:** [https://nl2db-chatbot.onrender.com/health](https://nl2db-chatbot.onrender.com/health)
+
 ## Quick Start (Local)
 ```bash
 pip install -r app/requirements.txt
