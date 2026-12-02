@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: nl2db_postgres
+    environment:
+      POSTGRES_USER: nl2db_user
+      POSTGRES_PASSWORD: nl2db_password
+      POSTGRES_DB: nl2db_store
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nl2db_user -d nl2db_store"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  chatbot:
+    build: .
+    container_name: nl2db_chatbot
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://nl2db_user:nl2db_password@postgres:5432/nl2db_store
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+    ports:
+      - "8000:8000"
+
+volumes:
+  pgdata:

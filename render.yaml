@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: nl2db-chatbot
+    runtime: docker
+    plan: free
+    region: oregon
+    autoDeploy: true
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: nl2db-postgres
+          property: connectionString
+      - key: OPENAI_API_KEY
+        sync: false
+
+databases:
+  - name: nl2db-postgres
+    plan: free
+    region: oregon
+    databaseName: nl2db_store
+    user: nl2db_user
